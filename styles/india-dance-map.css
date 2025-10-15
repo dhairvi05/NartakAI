@@ -1,0 +1,301 @@
+/* 🌏 India Dance Map Component - Dark Theme */
+ 
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+ 
+body {
+  font-family: 'Times New Roman', Times, serif;
+  background: #181212; /* Changed from #0a0a0a to a warmer dark tone */
+  color: #ffffff;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+ 
+/* 🌅 Background Effects (Updated Color Scheme) */
+.gradient-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  background: radial-gradient(circle at 20% 50%, rgba(220, 38, 38, 0.15) 0%, transparent 50%),
+              radial-gradient(circle at 80% 80%, rgba(249, 115, 22, 0.15) 0%, transparent 50%),
+              radial-gradient(circle at 40% 90%, rgba(239, 68, 68, 0.1) 0%, transparent 50%);
+}
+ 
+.noise {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+ 
+/* 🌐 Navbar */
+.idm-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1.5rem 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  background: rgba(10, 10, 10, 0.6);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+ 
+.idm-logo {
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+ 
+.idm-nav-center {
+  display: flex;
+  gap: 2.5rem;
+}
+ 
+.idm-nav-link {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s;
+  cursor: pointer;
+}
+ 
+.idm-nav-link:hover {
+  color: #ffffff;
+}
+ 
+/* 🗺️ Map Container */
+.idm-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 8rem 4rem 4rem; /* Top padding creates space for fixed navbar */
+  color: #ffffff;
+}
+ 
+.idm-title {
+  margin-bottom: 3rem;
+  font-size: 3rem;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, #ffffff 0%, rgba(255, 255, 255, 0.7) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+ 
+.idm-map-wrapper {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+ 
+.idm-map-wrapper svg {
+  display: block;
+  margin: 0 auto;
+}
+ 
+.idm-state {
+  transition: all 0.2s ease-in-out;
+}
+ 
+.idm-state:focus {
+  outline: 2px solid #f97316; /* Updated Color */
+  outline-offset: 2px;
+}
+ 
+/* 🪶 Tooltip */
+.idm-tooltip {
+  position: fixed; /* Use fixed to position relative to viewport */
+  transform: translate(15px, 15px); /* Offset from cursor */
+  pointer-events: none;
+  z-index: 9999;
+  min-width: 200px;
+  max-width: 280px;
+  background: rgba(20, 20, 20, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(20px);
+}
+ 
+.idm-tooltip-image {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 0.75rem;
+  background: rgba(255, 255, 255, 0.05);
+}
+ 
+.idm-tooltip-title {
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+  letter-spacing: -0.01em;
+}
+ 
+.idm-tooltip-sub {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+ 
+.idm-tooltip-hint {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+ 
+/* 🧭 Legend (Updated Color Scheme) */
+.idm-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0 auto;
+  max-width: fit-content;
+  padding: 0.75rem 1.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+ 
+.idm-legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #dc2626 0%, #f97316 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 10px rgba(220, 38, 38, 0.3);
+}
+ 
+.idm-legend-text {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 500;
+}
+ 
+/* 🦶 Footer (Updated Color Scheme) */
+.idm-footer {
+  background: #0a0a0a;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 4rem 4rem 2rem;
+  margin-top: 6rem;
+}
+ 
+.idm-footer-content {
+  max-width: 1400px;
+  margin: 0 auto 3rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 4rem;
+  flex-wrap: wrap;
+}
+ 
+.idm-footer-section {
+  flex: 1;
+  min-width: 250px;
+}
+ 
+.idm-footer-section h3 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+ 
+.idm-footer-section p,
+.idm-footer-section a {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.9rem;
+  line-height: 2;
+  text-decoration: none;
+  display: block;
+  transition: color 0.2s;
+}
+ 
+.idm-footer-section a:hover {
+  color: #f97316; /* Updated Color */
+}
+ 
+.idm-footer-bottom {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.85rem;
+}
+ 
+.idm-footer-links a {
+  color: rgba(255, 255, 255, 0.4);
+  text-decoration: none;
+  transition: color 0.2s;
+  margin-left: 1.5rem;
+}
+ 
+.idm-footer-links a:hover {
+  color: #f97316; /* Updated Color */
+}
+ 
+ 
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+  .idm-navbar {
+    padding: 1rem 1.5rem;
+  }
+ 
+  .idm-nav-center {
+    display: none; /* Hiding nav links on mobile, consider a hamburger menu */
+  }
+ 
+  .idm-container {
+    padding: 6rem 1.5rem 2rem;
+  }
+ 
+  .idm-title {
+    font-size: 2rem;
+  }
+ 
+  .idm-map-wrapper {
+    padding: 0;
+    border: none;
+    background: none;
+    backdrop-filter: none;
+  }
+  
+  .idm-footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+ 
+  .idm-footer-bottom {
+    flex-direction: column-reverse;
+    gap: 1rem;
+  }
+}
